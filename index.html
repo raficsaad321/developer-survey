@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What 65,000 developers say about pay, remote work and AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mut:light-dark(#4f585e,#a9b5bc);--red:light-dark(#e3120b,#ff4a3d);--sl:light-dark(#2e6f8e,#6fb3d3);--pan:light-dark(#e3ecf0,#18262e);--rule:light-dark(#cfd9de,#2b3b44);--grey:light-dark(#b9c3c8,#4a5a63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h2{font-size:clamp(26px,3.6vw,38px)}h3{font-size:20px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:70ch}a{color:var(--sl)}
+.w{max-width:1100px;margin:0 auto;padding-inline:20px}
+section{padding:48px 0;border-top:1px solid var(--rule)}
+.pan{background:var(--pan)}
+.tag{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;max-width:640px;font-size:15px;margin:8px 0 18px}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule)}th{color:var(--mut);font-weight:600}td.n{text-align:right;font-variant-numeric:tabular-nums}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:Inter,sans-serif;font-size:12px;fill:var(--mut)}
+.cap{font-size:13px;color:var(--mut);margin-top:6px}
+pre,.scroll{overflow-x:auto}code{font:13.5px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.f{background:var(--pan);padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:14.5px;max-width:640px;margin:0 0 1em;overflow-x:auto}
+button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+button:hover{border-color:var(--red);color:var(--red)}
+:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}}
+@media print{@page{margin:0}body{padding:14mm 16mm}.top,button,#draw,#draw100{display:none!important}section{break-inside:auto;padding:24px 0}svg,table,.f,pre{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--rule)}.top .w{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-block:10px}
+.tab{background:var(--red);color:#fff;font-weight:700;padding:3px 10px;font-family:"Source Serif 4",serif;font-size:18px}
+.nav{display:flex;gap:16px;font-size:14.5px}.nav a{color:var(--ink);text-decoration:none;white-space:nowrap;padding:6px 0}
+.hero{padding-top:34px;padding-bottom:30px}
+.hero h1{font-size:clamp(32px,5vw,50px);max-width:20ch}
+.dek{font-size:18.5px;color:var(--mut);max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin-top:22px;border-top:3px solid var(--ink);padding-top:14px}
+.stats b{display:block;font-family:"Source Serif 4",serif;font-size:44px;line-height:1.05;color:var(--red)}
+.stats span{font-size:14.5px}
+</style>
+<header class="top"><div class="w"><span class="tab">IMSE 317</span><nav class="nav scroll"><a href="#why">Why</a><a href="#data">Data</a><a href="#location">Pay</a><a href="#conditional">Remote and AI</a><a href="#binomial">Binomial</a><a href="#takeaways">What I learned</a><a href="#method">Method</a></nav></div></header>
+<div class="w hero">
+<h1>What 65,000 developers say about pay, remote work and AI</h1>
+<p class="dek">A probability and statistics project using the 2024 Stack Overflow Developer Survey. It applies three lectures from IMSE 317: measures of location, conditional probability, and the binomial distribution.</p>
+<div class="stats">
+<div><b id="s1"></b><span>median yearly pay of a US professional developer</span></div>
+<div><b id="s2"></b><span>of professional developers work fully remote</span></div>
+<div><b id="s3"></b><span>of professional developers use AI tools in their work</span></div>
+</div>
+</div>
+
+<section id="why"><div class="w">
+<h2>Why I picked this topic</h2>
+<p>I'm a software engineering student, and in a couple of years I'll be applying for developer jobs. I had three practical questions: what does a developer actually get paid, how likely is a remote job, and how much do developers really use AI tools? Instead of guessing from headlines, I wanted to answer them with real data and the methods from this course.</p>
+<p>The Stack Overflow survey was a good fit. It is the largest public survey of developers, it covers all three questions, and each question lines up with a lecture: pay with measures of location, remote work and AI use with conditional probability, and "how many people in a group use AI" with the binomial distribution.</p>
+</div></section>
+
+<section id="data" class="pan"><div class="w">
+<h2>The data</h2>
+<p>Stack Overflow runs a survey of developers every year. The 2024 survey was taken in May 2024 and has <span id="dN"></span> responses. I used the cleaned version published by the TidyTuesday project, where every answer is stored as a number with a label lookup table.</p>
+<p>I kept only people who said they are developers by profession (<span id="dP"></span> responses). For pay I also kept only people in the United States who reported a yearly salary (<span id="dU"></span> responses), so all pay figures are in US dollars. Each section below says how many answers it uses, since not everyone answered every question.</p>
+</div></section>
+
+<section id="location"><div class="w">
+<h2>Pay: the average is pulled up by a few big salaries</h2>
+<p><span class="tag">Lecture 2, Section 1.3: measures of location.</span> The mean US salary is <b id="l1"></b>, but the median is only <b id="l2"></b>. Half of developers earn less than the median, so for a typical developer the median is the better number.</p>
+<svg id="hist" role="img" aria-label="Histogram of US developer salaries with the mean and median marked"></svg>
+<p class="cap">Figure 1. US professional developers' yearly pay in $25,000 bins (n = <span class="usn"></span>). The last bar holds everyone at $400,000 or more.</p>
+<p>The histogram is skewed right. Most people earn between $75,000 and $225,000, but a long tail goes up to <span id="l5"></span>. Those large values raise the mean a lot and barely move the median. The 10% trimmed mean drops the top and bottom 10% of answers before averaging, so it lands in between.</p>
+<table><thead><tr><th>Measure of location</th><th class="n">US developer pay</th></tr></thead><tbody id="ltab"></tbody></table>
+<h3>Worked by hand</h3>
+<p class="f">Mean: x̄ = Σx / n = $703,014,277 / 4,256 = $165,182<br>
+Median: n = 4,256 is even, so the median is the average of the 2,128th and 2,129th values when sorted<br>
+&nbsp;&nbsp;x̃ = ($147,000 + $147,500) / 2 = $147,250<br>
+10% trimmed mean: 10% of 4,256 is 425.6, so drop the 425 lowest and 425 highest values<br>
+&nbsp;&nbsp;x̄<sub>tr(10)</sub> = $510,693,485 / 3,406 = $149,939</p>
+<h3>What happens without the outliers</h3>
+<p>Some answers are clearly not real yearly salaries. 26 people reported less than $10,000, and the lowest is $1. On the high side, the usual boxplot rule puts the upper fence at Q3 + 1.5 × IQR = $194,000 + 1.5 × $89,000 = $327,500, and 215 people reported more than that. I compared the results with and without both groups:</p>
+<table><thead><tr><th></th><th class="n">All answers</th><th class="n">Without outliers</th></tr></thead><tbody>
+<tr><td>Number of answers</td><td class="n">4,256</td><td class="n">4,015</td></tr>
+<tr><td>Mean</td><td class="n">$165,182</td><td class="n">$147,808</td></tr>
+<tr><td>Median</td><td class="n">$147,250</td><td class="n">$142,000</td></tr></tbody></table>
+<p>Removing 241 answers (about 6% of the data) drops the mean by $17,374 but the median by only $5,250. That is the main point of this lecture in one table: the median barely cares about extreme values, while the mean is pulled toward them. For the rest of the page I use all answers, since the median handles them fine.</p>
+<h3>The same gap shows up in every role</h3>
+<svg id="roles" role="img" aria-label="Median and mean pay by developer role"></svg>
+<p class="cap">Figure 2. Median (blue dot) and mean (grey dot) pay by role, US professional developers. Roles with fewer than 70 answers are left out.</p>
+<p>In every role the mean is above the median. The gap is largest for engineering managers and data scientists, which means a few very high salaries in those groups. For me, the useful comparison is full-stack at a <span id="l3"></span> median against back-end at <span id="l4"></span>.</p>
+</div></section>
+
+<section id="conditional" class="pan"><div class="w">
+<h2>Remote work and AI use depend on who you are</h2>
+<p><span class="tag">Lecture 5, Sections 2.4 and 2.5: conditional probability and independence.</span> Overall, P(remote) = <b id="c1"></b>. Given that someone works for themselves, it jumps to <b id="c2"></b>. At a company with 10,000+ employees it drops to <b id="c3"></b>.</p>
+<p class="f">P(remote | freelancer) = P(remote ∩ freelancer) / P(freelancer) = <span id="cf"></span></p>
+<svg id="org" role="img" aria-label="Probability of working remotely by company size"></svg>
+<p class="cap">Figure 3. P(fully remote | company size), professional developers (n = <span id="rn"></span>). The dashed line is the overall P(remote).</p>
+<p><b>Independence.</b> If remote work and company size were independent, every bar would sit on the dashed line. They clearly don't. Smaller companies are more likely to be remote, so the two events are dependent.</p>
+<p><b>Bayes' theorem.</b> Flipping the question: if a developer is fully remote, how likely is it that they are a freelancer?</p>
+<p class="f" id="bayes"></p>
+<p>So even though most freelancers are remote, only about 1 in 10 remote developers is a freelancer. Most remote developers work for regular companies.</p>
+<h3>AI use drops with age</h3>
+<p class="f">P(AI | 18–24) = P(AI ∩ 18–24) / P(18–24) = (5,974 / 46,853) / (8,147 / 46,853) = 5,974 / 8,147 = 0.733<br>
+Independence check: P(AI) · P(18–24) = 0.633 × 0.174 = 0.110<br>
+&nbsp;&nbsp;but P(AI ∩ 18–24) = 5,974 / 46,853 = 0.128<br>
+0.110 ≠ 0.128, so "uses AI" and "is 18–24" are not independent.</p>
+<svg id="age" role="img" aria-label="Probability of using AI tools by age group"></svg>
+<p class="cap">Figure 4. P(uses AI tools | age group), professional developers (n = <span id="an"></span>). The dashed line is the overall P(AI).</p>
+<p>P(AI) = <b id="a1"></b> overall, but P(AI | 18–24) = <b id="a2"></b> and P(AI | 55–64) = <b id="a3"></b>. AI use and age are dependent too. Younger developers are much more likely to use AI tools.</p>
+</div></section>
+
+<style>
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}}
+.ppl{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.ppl i{width:30px;height:30px;border-radius:50%;background:var(--grey);display:block}
+.ppl i.y{background:var(--sl)}
+.out{font-family:"Source Serif 4",serif;font-size:24px;margin:4px 0 10px}
+</style>
+<section id="binomial"><div class="w">
+<h2>Out of 10 developers, expect about 6 to use AI</h2>
+<p><span class="tag">Lecture 8, Section 3.4: the binomial distribution.</span> Pick 10 professional developers at random and let X be how many use AI tools. Each pick is a yes/no trial with the same p = <span class="pp"></span>, and the picks are independent, so X ~ Bin(10, <span class="pp"></span>).</p>
+<p class="f">P(X = x) = C(10, x) · <span class="pp"></span><sup>x</sup> · <span class="qq"></span><sup>10−x</sup><br>E(X) = np = <span id="bE"></span> &nbsp; V(X) = np(1 − p) = <span id="bV"></span></p>
+<p>Worked example for exactly 6 AI users out of 10:</p>
+<p class="f">P(X = 6) = C(10, 6) · 0.633<sup>6</sup> · 0.367<sup>4</sup><br>
+&nbsp;&nbsp;= 210 × 0.0641 × 0.0182 = 0.245</p>
+<svg id="bin" role="img" aria-label="Binomial probabilities compared with 10,000 random groups of 10 real survey answers"></svg>
+<p class="cap">Figure 5. Grey bars: share of 10,000 random groups of 10 real survey answers (drawn with replacement). Blue dots: the binomial formula.</p>
+<p>The formula and the real data match closely. P(X ≥ 8) = <b id="b1"></b>, so about 1 group in 4 has 8 or more AI users. P(X ≤ 3) = <b id="b2"></b>, so a group where most people don't use AI is rare.</p>
+<h3>Try it</h3>
+<div class="demo">
+<div>
+<p>Each click draws 10 developers at random from the <span class="aiN"></span> survey answers about AI. Blue means they use AI tools.</p>
+<button id="draw">Draw 10 developers</button> <button id="draw100">Draw 100 groups</button>
+<div class="ppl" id="ppl" aria-live="polite"></div>
+<p class="out" id="out">Click to draw.</p>
+</div>
+<div><svg id="live" role="img" aria-label="Your draws compared with the binomial distribution"></svg><p class="cap" id="livecap">Your draws (grey) vs. the binomial formula (blue).</p></div>
+</div>
+</div></section>
+
+<section id="takeaways" class="pan"><div class="w">
+<h2>What I learned, and what it means for me</h2>
+<p><b>For pay, use the median.</b> The mean overstates what a typical developer makes by about $18,000 because of a small number of very high salaries. When I look at salary numbers in job posts or articles, I now check whether they are averages or medians. For my own planning, the median by role is the more honest number. It also showed me that back-end work pays a noticeably higher median than full-stack, which is worth knowing as I pick electives and projects.</p>
+<p><b>Conditioning changes the answer a lot.</b> Remote work and AI use both depend strongly on the group you look at, and a single overall percentage hides that. If I want a fully remote job, the data says smaller companies are a better bet than very large ones. And since about three in four developers aged 18–24 already use AI tools, I should expect to be comfortable with them by the time I graduate.</p>
+<p><b>The binomial model fits real data.</b> Treating each developer as an independent yes/no trial predicted the 10-person groups almost exactly. On a team of 10, I should expect about 6 people to use AI tools, and teams where most people don't are rare.</p>
+<p><b>Limits.</b> The survey is not a random sample of all developers. People who use Stack Overflow chose to answer it, so it leans toward younger, online developers. Pay is self-reported, and some answers are clearly wrong (the lowest is $1). I kept them because the median handles them well. Finally, the data shows relationships, not causes. Smaller companies are more often remote, but that doesn't mean being small causes remote work.</p>
+</div></section>
+
+<section id="method"><div class="w">
+<h2>Method and sources</h2>
+<p>All numbers were computed in Python from the survey file. The core of the analysis:</p>
+<pre class="pan" style="padding:14px"><code>import csv, statistics as st
+rows = list(csv.DictReader(open('stackoverflow_survey_single_response.csv')))
+pro = [r for r in rows if r['main_branch'] == '1']          # professional developers
+
+# Lecture 2: mean, median, trimmed mean of US pay
+us = sorted(float(r['converted_comp_yearly']) for r in pro
+            if r['country'] == 'United States of America'
+            and r['converted_comp_yearly'] != 'NA')
+k = int(0.10 * len(us))
+print(st.mean(us), st.median(us), st.mean(us[k:len(us) - k]))
+
+# Lecture 5: P(remote | freelancer)
+rw = [r for r in pro if r['remote_work'] != 'NA']
+free = [r for r in rw if r['org_size'] == '10']               # "Just me"
+print(sum(r['remote_work'] == '3' for r in free) / len(free))
+
+# Lecture 8: p for the binomial model
+ai = [r['ai_select'] == '3' for r in pro if r['ai_select'] != 'NA']
+print(sum(ai) / len(ai))</code></pre>
+<p>Sources: <a href="https://survey.stackoverflow.co/2024/">Stack Overflow 2024 Developer Survey</a> (data released under the Open Database License); cleaned data from <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2024/2024-09-03">TidyTuesday, 2024-09-03</a>; Devore, <i>Probability and Statistics for Engineering and the Sciences</i>, 9th ed.; IMSE 317 lecture notes, Dr. Zheng Liu.</p>
+</div></section>
+
+<footer style="border-top:3px solid var(--ink);padding:22px 0 40px"><div class="w" style="font-size:14px;color:var(--mut)">Rafic Saad · IMSE 317 Engineering Probability and Statistics · Final project, Fall 2026</div></footer>
+
+<script>
+{
+const D={"total":65437,"pro":50207,"usN":4256,"usMean":165182,"usMedian":147250.0,"usTrim":149939,"usQ1":105000.0,"usQ3":194000.0,"usMin":1.0,"usMax":1900000.0,"hist":[51,66,250,473,722,596,635,434,376,146,155,48,83,29,40,7,145],"roles":[{"role":"Full-stack","n":1726,"mean":145835,"median":130000.0},{"role":"Embedded","n":176,"mean":155126,"median":130000.0},{"role":"Desktop / enterprise","n":205,"mean":150178,"median":135000.0},{"role":"Front-end","n":178,"mean":146158,"median":135000.0},{"role":"DevOps","n":71,"mean":162404,"median":145000.0},{"role":"Data engineer","n":135,"mean":167772,"median":150000.0},{"role":"Data scientist / ML","n":90,"mean":191457,"median":160000.0},{"role":"Back-end","n":774,"mean":190581,"median":170000.0},{"role":"Mobile","n":96,"mean":200035,"median":185000.0},{"role":"Engineering manager","n":139,"mean":225145,"median":195000.0}],"org":[{"g":"Just me (freelancer)","n":2657,"yes":1903},{"g":"2\u20139","n":4471,"yes":2090},{"g":"10\u201319","n":3818,"yes":1549},{"g":"20\u201399","n":9114,"yes":3414},{"g":"100\u2013499","n":7981,"yes":3109},{"g":"500\u2013999","n":2875,"yes":1122},{"g":"1,000\u20134,999","n":4740,"yes":1683},{"g":"5,000\u20139,999","n":1628,"yes":587},{"g":"10,000+","n":4905,"yes":1561}],"remoteN":47223,"remoteYes":18759,"aiage":[{"g":"18\u201324","n":8147,"yes":5974},{"g":"25\u201334","n":19391,"yes":12856},{"g":"35\u201344","n":12043,"yes":7100},{"g":"45\u201354","n":4745,"yes":2569},{"g":"55\u201364","n":1793,"yes":761},{"g":"65+","n":344,"yes":133}],"aiN":46853,"aiYes":29638,"resample":[0,8,65,277,826,1744,2469,2401,1540,572,98]};
+const $=id=>document.getElementById(id);
+const usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+const pct=v=>(v*100).toFixed(1)+'%';
+const set=(sel,t)=>document.querySelectorAll(sel).forEach(e=>e.textContent=t);
+const pR=D.remoteYes/D.remoteN, pAI=D.aiYes/D.aiN;
+$('s1').textContent=usd(D.usMedian);$('s2').textContent=pct(pR);$('s3').textContent=pct(pAI);
+$('dN').textContent=D.total.toLocaleString();$('dP').textContent=D.pro.toLocaleString();$('dU').textContent=D.usN.toLocaleString();set('.usn',D.usN.toLocaleString());
+$('l1').textContent=usd(D.usMean);$('l2').textContent=usd(D.usMedian);$('l5').textContent=usd(D.usMax);
+const rr=n=>D.roles.find(r=>r.role===n);$('l3').textContent=usd(rr('Full-stack').median);$('l4').textContent=usd(rr('Back-end').median);
+$('ltab').innerHTML=[['Mean',D.usMean],['10% trimmed mean',D.usTrim],['Median',D.usMedian],['Lower quartile (Q1)',D.usQ1],['Upper quartile (Q3)',D.usQ3]].map(r=>`<tr><td>${r[0]}</td><td class="n">${usd(r[1])}</td></tr>`).join('');
+const fr=D.org[0],big=D.org[D.org.length-1];
+$('c1').textContent=pR.toFixed(3);$('c2').textContent=(fr.yes/fr.n).toFixed(3);$('c3').textContent=(big.yes/big.n).toFixed(3);
+$('cf').textContent=`(${fr.yes.toLocaleString()} / ${D.remoteN.toLocaleString()}) / (${fr.n.toLocaleString()} / ${D.remoteN.toLocaleString()}) = ${(fr.yes/fr.n).toFixed(3)}`;
+const pF=fr.n/D.remoteN;$('bayes').textContent=`P(freelancer | remote) = P(remote | freelancer) · P(freelancer) / P(remote) = ${(fr.yes/fr.n).toFixed(3)} × ${pF.toFixed(4)} / ${pR.toFixed(3)} = ${((fr.yes/fr.n)*pF/pR).toFixed(3)}`;
+$('rn').textContent=D.remoteN.toLocaleString();$('an').textContent=D.aiN.toLocaleString();
+const a0=D.aiage[0],a4=D.aiage[4];$('a1').textContent=pAI.toFixed(3);$('a2').textContent=(a0.yes/a0.n).toFixed(3);$('a3').textContent=(a4.yes/a4.n).toFixed(3);
+set('.pp',pAI.toFixed(3));set('.qq',(1-pAI).toFixed(3));set('.aiN',D.aiN.toLocaleString());
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const pmf=[...Array(11)].map((_,x)=>C(10,x)*pAI**x*(1-pAI)**(10-x));
+$('bE').textContent=(10*pAI).toFixed(2);$('bV').textContent=(10*pAI*(1-pAI)).toFixed(2);
+$('b1').textContent=(pmf[8]+pmf[9]+pmf[10]).toFixed(3);$('b2').textContent=(pmf[0]+pmf[1]+pmf[2]+pmf[3]).toFixed(3);
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const S=(t,a,c='')=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${c}</${t}>`;
+
+function bars(svg,{vals,labels,max,fmt,hl,ref,refLabel,lines,dots,h=260,lab}){
+ const W=svg.clientWidth||700,L=48,R=10,T=24,B=lab?44:30,ih=h-T-B,n=vals.length,bw=(W-L-R)/n;
+ const y=v=>T+ih-v/max*ih;let s='';
+ for(let i=0;i<=4;i++){const v=max*i/4;s+=S('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:css('--rule')})+S('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},fmt(v))}
+ vals.forEach((v,i)=>{s+=S('rect',{x:L+i*bw+bw*.14,y:y(v),width:bw*.72,height:Math.max(0,T+ih-y(v)),fill:hl&&hl(i)?css('--sl'):css('--grey')},`<title>${labels[i]}: ${fmt(v)}</title>`);
+  if(!lab||i%lab===0)s+=S('text',{x:L+i*bw+bw/2,y:h-B+16,'text-anchor':'middle'},labels[i])});
+ if(dots)dots.forEach((v,i)=>{s+=S('circle',{cx:L+i*bw+bw/2,cy:y(v),r:5,fill:css('--sl')},`<title>${labels[i]}: formula ${fmt(v)}</title>`)});
+ if(ref!=null)s+=S('line',{x1:L,x2:W-R,y1:y(ref),y2:y(ref),stroke:css('--red'),'stroke-dasharray':'5 4','stroke-width':1.5})+S('text',{x:W-R,y:y(ref)-6,'text-anchor':'end',style:'fill:'+css('--red')},refLabel);
+ if(lines)lines.forEach(l=>{const x=L+l.x*(W-L-R);s+=S('line',{x1:x,x2:x,y1:T-6,y2:T+ih,stroke:l.c,'stroke-width':2})+S('text',{x:x+(l.right?6:-6),y:T+l.dy,'text-anchor':l.right?'start':'end',style:'font-weight:600;fill:'+l.c},l.t)});
+ if(lab)s+=S('text',{x:(W+L)/2,y:h-4,'text-anchor':'middle'},lab===1?'':lab.t||'');
+ svg.setAttribute('viewBox',`0 0 ${W} ${h}`);svg.innerHTML=s;
+}
+function hbars(svg){
+ const W=svg.clientWidth||700,L=Math.min(170,W*.36),R=70,T=10,rh=30,rows=D.roles,h=T+rows.length*rh+28,lo=100000,max=240000,x=v=>L+(v-lo)/(max-lo)*(W-L-R);let s='';
+ [100000,150000,200000].forEach(v=>{s+=S('line',{x1:x(v),x2:x(v),y1:T,y2:h-24,stroke:css('--rule')})+S('text',{x:x(v),y:h-8,'text-anchor':'middle'},'$'+v/1000+'k')});
+ rows.forEach((r,i)=>{const yy=T+i*rh+rh/2;s+=S('text',{x:L-10,y:yy+4,'text-anchor':'end',style:'fill:'+css('--ink')},r.role)+S('line',{x1:x(r.median),x2:x(r.mean),y1:yy,y2:yy,stroke:css('--grey'),'stroke-width':3})
+  +S('circle',{cx:x(r.mean),cy:yy,r:6,fill:css('--grey')},`<title>${r.role} mean: ${usd(r.mean)} (n=${r.n})</title>`)+S('circle',{cx:x(r.median),cy:yy,r:6,fill:css('--sl')},`<title>${r.role} median: ${usd(r.median)} (n=${r.n})</title>`)
+  +S('text',{x:x(Math.max(r.mean,r.median))+10,y:yy+4},'+'+usd(r.mean-r.median))});
+ svg.setAttribute('viewBox',`0 0 ${W} ${h}`);svg.innerHTML=s;
+}
+let tally=Array(11).fill(0),draws=0;
+function draw(){
+ const hl=D.hist.map((_,i)=>i===16?'400k+':(i%2===0?'$'+(i*25)+'k':''));
+ const xs=v=>Math.min(v,425000)/425000;
+ bars($('hist'),{vals:D.hist,labels:hl,max:800,fmt:v=>Math.round(v),lines:[{x:xs(D.usMedian),c:css('--sl'),t:'Median '+usd(D.usMedian),dy:6},{x:xs(D.usMean),c:css('--red'),t:'Mean '+usd(D.usMean),dy:24,right:1}]});
+ hbars($('roles'));
+ bars($('org'),{vals:D.org.map(o=>o.yes/o.n),labels:D.org.map(o=>o.g.replace(' (freelancer)','')),max:.8,fmt:v=>v.toFixed(1),ref:pR,refLabel:'P(remote) = '+pR.toFixed(3),hl:i=>i===0,h:280});
+ bars($('age'),{vals:D.aiage.map(o=>o.yes/o.n),labels:D.aiage.map(o=>o.g),max:.8,fmt:v=>v.toFixed(1),ref:pAI,refLabel:'P(AI) = '+pAI.toFixed(3),hl:i=>i===0});
+ const tot=D.resample.reduce((a,b)=>a+b,0);
+ bars($('bin'),{vals:D.resample.map(c=>c/tot),labels:[...Array(11).keys()].map(String),max:.4,fmt:v=>v.toFixed(1),dots:pmf});
+ bars($('live'),{vals:tally.map(c=>draws?c/draws:0),labels:[...Array(11).keys()].map(String),max:.4,fmt:v=>v.toFixed(1),dots:pmf,h:230});
+}
+function one(){let k=0;const a=[];for(let i=0;i<10;i++){const y=Math.random()<pAI;a.push(y);k+=y}tally[k]++;draws++;return {k,a}}
+$('draw').addEventListener('click',()=>{const r=one();$('ppl').innerHTML=r.a.map(y=>`<i class="${y?'y':''}" title="${y?'Uses AI':'Does not use AI'}"></i>`).join('');$('out').textContent=`${r.k} of 10 use AI · ${draws} group${draws>1?'s':''} drawn`;draw()});
+$('draw100').addEventListener('click',()=>{let r;for(let i=0;i<100;i++)r=one();$('ppl').innerHTML=r.a.map(y=>`<i class="${y?'y':''}"></i>`).join('');$('out').textContent=`Last group: ${r.k} of 10 · ${draws} groups drawn`;draw()});
+draw();
+const ro=new ResizeObserver(()=>draw());ro.observe(document.body);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
